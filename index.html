@@ -59,8 +59,18 @@ function updateCart(){
 function openCart(){document.getElementById("overlay").classList.add("open");document.getElementById("drawer").classList.add("open")}
 function closeCart(){document.getElementById("overlay").classList.remove("open");document.getElementById("drawer").classList.remove("open")}
 function orderText(){
- const rows=products.filter(p=>cart[p.id]).map(p=>`${p.name} x ${cart[p.id]} — ${money(p.price*cart[p.id])}`);
- return `Hello Seraphic Skin, I would like to place this order:\n\n${rows.join("\n")}\n\nOrder total: ${money(total())}\n\nPlease confirm availability and delivery details.`;
+ const rows=products.filter(p=>cart[p.id]).map(p=>`• ${p.name}\n  Quantity: ${cart[p.id]}\n  Unit price: ${money(p.price)}\n  Subtotal: ${money(p.price*cart[p.id])}`);
+ return `Dear Seraphic Skin Team,
+
+I would like to place an order for the following products:
+
+${rows.join("\n\n")}
+
+Order total: ${money(total())}
+
+Kindly confirm product availability and provide the payment and delivery details. Thank you for your assistance.
+
+Best regards,`;
 }
 
 async function collectCustomer(){
@@ -81,8 +91,8 @@ async function notifyStore(channel,customer){
 }
 async function sendWhatsApp(){
  if(!total()){alert("Your bag is empty.");return}
- const customer={name:"Not provided",phone:"Not provided",address:"To be confirmed on WhatsApp"};
- const message="Hello Seraphic Skin! A customer has placed an order on your website.\\n\\n"+orderText()+"\\n\\nCustomer details and delivery information can be confirmed here on WhatsApp.";
+ const customer={name:"To be provided by customer",phone:"To be provided by customer",address:"To be confirmed"};
+ const message=orderText()+"\n\nCustomer details:\nFull name: [Your full name]\nPhone number: [Your phone number]\nDelivery address: [Your delivery address]";
  const whatsappUrl="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
  window.open(whatsappUrl,"_blank","noopener");
  notifyStore("WhatsApp",customer).then(ok=>{
@@ -93,12 +103,11 @@ async function sendWhatsApp(){
 async function sendEmail(){
  if(!total()){alert("Your bag is empty.");return}
  const customer=await collectCustomer();if(!customer)return;
- const message=orderText()+"\n\nCustomer: "+customer.name+"\nPhone: "+customer.phone+"\nDelivery address: "+customer.address;
+ const message=orderText()+"\n\nCustomer details:\nFull name: "+customer.name+"\nPhone number: "+customer.phone+"\nDelivery address: "+customer.address;
  const notified=await notifyStore("Email",customer);
- const subject="New order - Seraphic Skin";
+ const subject="Order Request | Seraphic Skin";
  window.location.href="mailto:"+email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
- if(!notified) alert("Your email draft is ready. Automatic store notification is not active yet; the owner still needs to add the Resend API key.");
+ if(!notified) alert("Your email draft is ready. Automatic store notification could not be confirmed; please send the email draft to complete your order.");
 }
-
 renderProducts();updateCart();
 </script></body></html>
