@@ -24,7 +24,28 @@ footer{background:#17120f;color:#f7f0e7;padding:40px 24px}.foot{max-width:1180px
 .checkout{padding:20px 22px;border-top:1px solid var(--line)}.total{display:flex;justify-content:space-between;font-size:15px;margin-bottom:15px}.checkout p{font-size:11px;line-height:1.5;color:var(--muted)}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{border:0;padding:13px 8px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.wa{background:#246b48;color:white}.mail{background:#211b18;color:white}.notice{font-size:11px;color:#8b4d35;margin-top:10px;display:none}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.photo{height:260px}.hero-inner:after{right:-170px}.links{display:none}}
 @media(max-width:480px){.nav{padding:15px}.brand{font-size:22px}.hero{padding:0 12px;margin-top:12px}.hero-inner{padding:38px 25px;min-height:310px}.hero-inner:after{opacity:.35}.hero h1{font-size:43px}main{padding:45px 13px}.section-head h2{font-size:30px}.section-head p{display:none}.grid{gap:10px}.photo{height:190px}.details{padding:12px}.details .description{font-size:12px;line-height:1.55;color:#766b64;min-height:52px;margin:8px 0 12px}.details h3{font-size:16px;min-height:58px}.price{font-size:13px}.info{grid-template-columns:1fr;gap:0;margin-top:50px}}
+
+/* Silva creator credit intro */
+.silva-intro{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#17120f;color:#fff8ef;text-align:center;padding:28px;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease}
+.silva-intro.is-leaving{opacity:0;visibility:hidden;pointer-events:none}
+.silva-intro-inner{max-width:560px}
+.silva-intro-kicker{font:10px Arial,sans-serif;letter-spacing:5px;text-transform:uppercase;color:#d2b78e;margin-bottom:22px}
+.silva-intro h2{font:clamp(30px,6vw,52px) Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+.silva-intro-rule{width:46px;height:1px;background:#b28b55;margin:25px auto}
+.silva-intro p{font:11px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#d5c9bd;margin:0}
+@media(prefers-reduced-motion:reduce){.silva-intro{transition:none}}
+
 </style></head><body>
+
+<div class="silva-intro" id="silvaIntro" role="status" aria-label="This website was created by Silva">
+  <div class="silva-intro-inner">
+    <div class="silva-intro-kicker">A digital experience by</div>
+    <h2>This website was<br>created by Silva</h2>
+    <div class="silva-intro-rule"></div>
+    <p>Design · Development · Creativity</p>
+  </div>
+</div>
+
 <div class="top">A LITTLE LUXURY, EVERY DAY · LAGOS, NIGERIA</div>
 <header><div class="nav"><div class="brand">Seraphic Skin<small>FRAGRANCE · SKIN · SELF-CARE</small></div><nav class="links"><a href="#shop">Shop</a><a href="#about">About</a><a href="#contact">Contact</a></nav><button class="cartbtn" onclick="openCart()">BAG (<span id="count">0</span>)</button></div></header>
 <section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">The everyday edit</div><h1>Feel good.<br>Look radiant.</h1><p>Thoughtfully picked fragrances and skincare essentials to make your everyday routine feel a little more special.</p><a class="shopbtn" href="#shop">Explore the collection</a></div></div></section>
@@ -109,5 +130,14 @@ async function sendEmail(){
  window.location.href="mailto:"+email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(message);
  if(!notified) alert("Your email draft is ready. Automatic store notification could not be confirmed; please send the email draft to complete your order.");
 }
+
+const silvaIntro=document.getElementById("silvaIntro");
+if(silvaIntro){
+ setTimeout(()=>{
+  silvaIntro.classList.add("is-leaving");
+  setTimeout(()=>silvaIntro.remove(),500);
+ },3000);
+}
+
 renderProducts();updateCart();
 </script></body></html>
