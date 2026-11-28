@@ -81,11 +81,13 @@ async function notifyStore(channel,customer){
 }
 async function sendWhatsApp(){
  if(!total()){alert("Your bag is empty.");return}
- const customer=await collectCustomer();if(!customer)return;
- const message=orderText()+"\n\nCustomer: "+customer.name+"\nPhone: "+customer.phone+"\nDelivery address: "+customer.address;
- const notified=await notifyStore("WhatsApp",customer);
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
- if(!notified) alert("Your WhatsApp order is ready. Store email notification is not active yet; the owner still needs to add the Resend API key.");
+ const customer={name:"Not provided",phone:"Not provided",address:"To be confirmed on WhatsApp"};
+ const message="Hello Seraphic Skin! A customer has placed an order on your website.\\n\\n"+orderText()+"\\n\\nCustomer details and delivery information can be confirmed here on WhatsApp.";
+ const whatsappUrl="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+ window.open(whatsappUrl,"_blank","noopener");
+ notifyStore("WhatsApp",customer).then(ok=>{
+  if(!ok) console.warn("Store email notification could not be sent.");
+ });
 }
 
 async function sendEmail(){
