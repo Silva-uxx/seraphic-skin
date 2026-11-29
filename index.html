@@ -71,7 +71,7 @@ const money = n => "₦" + n.toLocaleString("en-NG");
 function renderProducts(category="All"){
  const root=document.getElementById("products");
  root.innerHTML=products.filter(p=>category==="All"||p.category===category).map(p=>`
- <article class="product"><div class="photo"><img src="${p.image}" alt="${p.name}"></div><div class="details"><div class="tag">${p.tag}</div><h3>${p.name}</h3><p class="description">${p.description || ""}</p><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart('${p.id}')">Add to bag</button></div></article>`).join("");
+ <article class="product"><div class="photo"><img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'"></div><div class="details"><div class="tag">${p.tag}</div><h3>${p.name}</h3><p class="description">${p.description || ""}</p><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart('${p.id}')">Add to bag</button></div></article>`).join("");
 }
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");renderProducts(b.dataset.cat)}));
 function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
