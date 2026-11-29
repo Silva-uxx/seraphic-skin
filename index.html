@@ -273,12 +273,41 @@ footer{margin-top:10px}
 @media(max-width:700px){.nav{padding:12px 17px}.navlinks{display:none}.quiz-nav{display:none}.menu-toggle{width:42px;height:42px}.site-menu{padding:28px 24px}.menu-links a,.menu-links button{font-size:22px;padding:16px 0}}
 
 .story-copy{max-width:620px}.story-copy p{max-width:570px;line-height:1.95}.story-copy h2{max-width:600px;line-height:1.13}.founder-signoff{margin-top:24px!important;padding-top:17px;border-top:1px solid #dfcdbb;line-height:1.9!important}.founder-signoff strong{display:inline-block;margin-top:5px}.founder-footer{font:italic 13px var(--serif);color:#9a7a5d}@media(min-width:1000px){.story{gap:clamp(55px,8vw,110px)}.story-visual{min-height:470px}}
+
+/* Seraphic Skin editorial campaign imagery: atmosphere first, real products in the catalogue. */
+.hero-panel{
+ background:
+ linear-gradient(90deg,rgba(37,22,15,.94) 0%,rgba(48,29,20,.78) 43%,rgba(48,29,20,.16) 100%),
+ url("https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=2200&q=90") center 48%/cover no-repeat;
+}
+.hero-panel:before,.hero-panel:after{border-color:#f6e6d055}
+.hero-mark{background:linear-gradient(150deg,#e6c9a866,#f3ead122);backdrop-filter:blur(2px)}
+.category-card img{filter:saturate(.86) contrast(1.03)}
+.category-card:after{inset:20% 0 0;background:linear-gradient(transparent 12%,rgba(31,19,13,.72))}
+.story-visual{
+ background:
+ linear-gradient(0deg,rgba(48,29,20,.18),rgba(48,29,20,.04)),
+ url("https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=88") center/cover no-repeat;
+}
+.story-visual:before,.story-visual:after{border-color:#fff9}
+.story-visual span{color:#fffaf3;text-shadow:0 2px 18px #24150d70}
+.quiz-banner{
+ background:
+ linear-gradient(90deg,rgba(238,225,210,.97) 0%,rgba(238,225,210,.89) 54%,rgba(238,225,210,.3) 100%),
+ url("https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1800&q=88") center 52%/cover no-repeat;
+}
+@media(max-width:700px){
+ .hero-panel{background-position:center,62% center}
+ .story-visual{background-position:center}
+ .quiz-banner{background-position:center,66% center}
+}
+
 </style>
 </head>
 <body>
 <section class="splash" id="splash" aria-label="Five-second Seraphic Skin brand preview">
  <div class="splash-copy"><div class="micro">SERAPHIC SKIN · THE EVERYDAY LUXURY EDIT</div><h1>Your next little<br><em>luxury</em> awaits.</h1><p>Discover considered skincare, beautiful fragrances and thoughtful finds selected to make the everyday feel exceptional.</p><div class="preview-promise"><span class="preview-dot"></span><span>Skincare that feels right</span><i></i><span>Scents worth remembering</span></div></div>
- <div class="preview-art"><div class="preview-glow"></div><div class="brand-seal" aria-label="Seraphic Skin — A little luxury, every day"><div class="seal-stars">✧</div><div class="seal-name">Seraphic<span>Skin</span></div><div class="seal-swoosh"></div><div class="seal-tag">A little luxury, every day.</div></div><div class="preview-product preview-product-one"><img src="/images/olay-vitamin-c-b3.webp" alt="Olay Vitamin C body lotion"></div><div class="preview-product preview-product-two"><img src="/images/afnan-recovered.jpg" alt="Afnan fragrance"></div><div class="preview-product preview-product-three"><img src="/images/nivea-even-glow.webp" alt="Nivea Even Glow lotion"></div><div class="preview-caption">THE SERAPHIC SELECTION <span>01 — 03</span></div></div>
+ <div class="preview-art"><div class="preview-glow"></div><div class="brand-seal" aria-label="Seraphic Skin — A little luxury, every day"><div class="seal-stars">✧</div><div class="seal-name">Seraphic<span>Skin</span></div><div class="seal-swoosh"></div><div class="seal-tag">A little luxury, every day.</div></div><div class="preview-product preview-product-one"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85" alt="Skincare campaign still life"></div><div class="preview-product preview-product-two"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85" alt="Perfume campaign still life"></div><div class="preview-product preview-product-three"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Beauty campaign still life"></div><div class="preview-caption">THE SERAPHIC SELECTION <span>01 — 03</span></div></div>
  <div class="preview-timer" aria-live="off"><div class="preview-timer-top"><span>YOUR EXPERIENCE BEGINS IN</span><strong><span id="preview-count">05</span><small> SEC</small></strong></div><div class="preview-track"><span></span></div></div>
 </section>
 <div class="site" id="site">
@@ -288,10 +317,10 @@ footer{margin-top:10px}
  <main>
   <section id="categories"><div class="section-head"><div><div class="micro">A world of little luxuries</div><h2>Shop by category.</h2></div><p>Find your next favourite, whether it is a daily essential, a signature scent or a thoughtful gift.</p></div>
    <div class="categories">
-    <a class="category-card" href="#shop" onclick="setCategory('Skincare')"><img src="/images/olay-vitamin-c-b3.webp" alt="Skincare collection" loading="lazy"><span class="category-label"><small>Care for your skin</small><strong>Skincare</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="category-card" href="#shop" onclick="setCategory('Perfumes')"><img src="/images/afnan-recovered.jpg" alt="Perfume collection" loading="lazy"><span class="category-label"><small>Find your signature</small><strong>Perfumes</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="category-card" href="#shop" onclick="setCategory('Gift Sets')"><img src="/images/tharwah-recovered.jpg" alt="Gift sets collection" loading="lazy"><span class="category-label"><small>Made to be remembered</small><strong>Gift sets</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
-    <a class="category-card" href="#shop" onclick="setCategory('Bestsellers')"><img src="/images/nivea-even-glow.webp" alt="Customer favourites" loading="lazy"><span class="category-label"><small>Loved for a reason</small><strong>Bestsellers</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="category-card" href="#shop" onclick="setCategory('Skincare')"><img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=1400&q=88" alt="Editorial skincare still life" loading="lazy"><span class="category-label"><small>Care for your skin</small><strong>Skincare</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="category-card" href="#shop" onclick="setCategory('Perfumes')"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1400&q=88" alt="Luxury fragrance editorial" loading="lazy"><span class="category-label"><small>Find your signature</small><strong>Perfumes</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="category-card" href="#shop" onclick="setCategory('Gift Sets')"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1400&q=88" alt="Beauty essentials arranged as a gift" loading="lazy"><span class="category-label"><small>Made to be remembered</small><strong>Gift sets</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
+    <a class="category-card" href="#shop" onclick="setCategory('Bestsellers')"><img src="https://images.unsplash.com/photo-1556228720-195a672e8a03?auto=format&fit=crop&w=1400&q=88" alt="Luxury self-care editorial" loading="lazy"><span class="category-label"><small>Loved for a reason</small><strong>Bestsellers</strong></span><span class="category-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>
    </div>
   </section>
   <section class="quiz-banner"><div class="quiz-banner-copy"><div class="micro">A little guidance goes a long way</div><h2>Find your skin routine.</h2><p>Not sure what your skin needs? Tell us about your skin type, concerns and goals. Our skin finder will explain which available products may suit you and why.</p></div><button class="quiz-button" onclick="openQuiz()">Take the skin quiz <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M5 12h13M12 5l7 7-7 7"/></svg></span></button></section>
