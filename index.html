@@ -25,6 +25,116 @@ main{max-width:1320px;margin:auto;padding:75px clamp(18px,5vw,68px)}.section-hea
 @media(max-width:700px){.splash{grid-template-columns:1fr;padding:35px 25px 25px;align-content:center}.splash h1{font-size:54px;margin:14px 0}.splash p{font-size:12px}.brand-seal{width:min(65vw,290px);margin:25px auto 0}.seal-name{font-size:45px}.seal-tag{font-size:11px}.nav{padding:13px 15px}.navlinks{display:none}.logo{font-size:23px}.quiz-nav{display:none}.hero{margin-top:11px;padding:0 11px}.hero-panel{min-height:380px;padding:30px 23px}.hero-mark{right:-100px;opacity:.5}.hero h2{font-size:45px}.hero p{font-size:11px}.categories{gap:11px}.category-card{min-height:190px;border-radius:13px}.category-label{left:14px;bottom:15px}.category-label strong{font-size:24px}.category-arrow{right:13px;bottom:15px;width:29px;height:29px}.quiz-banner{grid-template-columns:1fr;margin:55px 0 65px;gap:10px}.quiz-button{justify-self:start}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:195px}.details{padding:12px}.details h3{font-size:15px;min-height:59px}.description{font-size:9px;min-height:76px}.section-head{display:block}.section-head p{margin-top:9px}.tools{align-items:stretch}.search{width:100%}.story{grid-template-columns:1fr;gap:22px;margin-top:65px}.story-visual{min-height:220px}.benefits{grid-template-columns:1fr;gap:0;margin-top:55px}main{padding-top:55px;padding-bottom:55px}.options{grid-template-columns:1fr 1fr}.option{padding:12px;min-height:68px}.quiz-body{padding:22px 18px}.quiz-top{padding:18px}.recommendations{grid-template-columns:1fr}.recommendation{grid-template-columns:82px 1fr}.recommendation img{width:82px}.quiz-question{font-size:29px}}
 @media(max-width:370px){.grid{grid-template-columns:1fr}.photo{height:250px}.splash h1{font-size:47px}.options{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Editorial polish: consistent alignment, readable hierarchy and deliberate arrow placement. */
+:root{--content:1240px;--ease:cubic-bezier(.22,.61,.36,1)}
+html{scroll-padding-top:88px}
+:focus-visible{outline:2px solid #a77c55;outline-offset:4px}
+.nav{min-height:76px}
+.navlinks{align-items:center}
+.navlinks a{padding:10px 0;position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:3px;height:1px;background:var(--gold);transition:right .25s var(--ease)}
+.navlinks a:hover:after{right:0}
+.hero-panel{border-radius:3px}
+.hero-content{max-width:570px}
+.hero h2{max-width:560px;letter-spacing:-1.5px}
+.hero p{max-width:430px;margin:0;line-height:1.95}
+.hero-cta,.enter,.quiz-button,.add,.quiz-nav,.bag,.filter,.quiz-next,.quiz-back{display:inline-flex;align-items:center;justify-content:center;gap:13px;transition:background .25s var(--ease),color .25s var(--ease),border-color .25s var(--ease),transform .25s var(--ease)}
+.hero-cta{margin-top:28px;min-height:49px}
+.hero-cta:hover,.quiz-button:hover,.enter:hover{transform:translateY(-2px)}
+.enter{min-height:52px}
+.enter span{display:inline-grid;place-items:center;width:23px;height:23px;border:1px solid #ffffff65;border-radius:50%;font-size:14px;line-height:1}
+.section-head{align-items:flex-end;margin-bottom:34px}
+.section-head h2{letter-spacing:-.6px;line-height:1.14}
+.section-head p{margin:0 0 3px;max-width:350px}
+.categories{gap:22px}
+.category-card{min-height:290px;border-radius:16px;background:#dfd0bd;box-shadow:0 8px 24px #3927190a}
+.category-card:after{inset:25% 0 0;background:linear-gradient(180deg,transparent 10%,#21140eb8 100%)}
+.category-card img{transform:scale(1.001)}
+.category-label{left:clamp(20px,2.6vw,32px);bottom:clamp(20px,2.6vw,30px);right:76px}
+.category-label small{display:block;margin-bottom:8px;letter-spacing:2.1px}
+.category-label strong{line-height:1.05;letter-spacing:-.3px}
+.category-arrow{right:clamp(18px,2.5vw,28px);bottom:clamp(20px,2.6vw,30px);width:42px;height:42px;border:1px solid #ffffffb5;background:#ffffff12;backdrop-filter:blur(5px);font-size:17px;transition:background .25s,transform .25s}
+.category-card:hover .category-arrow{background:#fff;color:var(--brown);transform:translate(2px,-2px)}
+.quiz-banner{border-radius:3px;grid-template-columns:minmax(0,1fr) auto;padding:clamp(34px,5vw,64px);gap:34px}
+.quiz-banner-copy{max-width:650px}
+.quiz-banner h2{line-height:1.12;letter-spacing:-.5px}
+.quiz-banner p{max-width:570px;margin-bottom:0}
+.quiz-button{min-height:52px;padding:0 25px;white-space:nowrap}
+.tools{margin-bottom:30px}
+.filters{gap:9px}
+.filter{min-height:40px;border-radius:2px;padding:0 17px}
+.search{min-height:43px;border-radius:2px}
+.grid{align-items:stretch;gap:20px}
+.product{display:flex;flex-direction:column;border-radius:3px}
+.photo{height:clamp(220px,24vw,290px);flex:none}
+.details{display:flex;flex:1;flex-direction:column;align-items:stretch;padding:19px}
+.details .tag{line-height:1.5;min-height:13px}
+.details h3{min-height:0;line-height:1.35;margin:10px 0 9px}
+.description{min-height:0;flex:1;line-height:1.8;margin-bottom:14px}
+.price{margin:0 0 15px;padding-top:12px;border-top:1px solid #eee5dc}
+.add{min-height:43px;border-radius:2px}
+.add:hover{transform:translateY(-1px)}
+.story{border-radius:3px}
+.story-copy{max-width:500px}
+.story-copy h2{line-height:1.13;letter-spacing:-.4px}
+.story-copy p{max-width:460px}
+.benefit{padding:24px 8px}
+.benefit h3{line-height:1.2}
+footer{margin-top:10px}
+.foot{align-items:flex-start}
+.quiz-modal{border-radius:4px}
+.option{border-radius:3px;line-height:1.4}
+.option strong{line-height:1.4}
+.quiz-foot{padding-top:16px;border-top:1px solid var(--line)}
+.quiz-back,.quiz-next{min-height:44px;min-width:112px}
+.quiz-next:not(:disabled):hover{transform:translateY(-1px);background:var(--deep)}
+.recommendation{border-radius:3px;align-items:start}
+.recommendation button{min-height:34px}
+@media(min-width:1200px){.hero-panel{min-height:500px}.categories{gap:24px}.category-card{min-height:315px}.photo{height:290px}}
+@media(max-width:700px){
+ html{scroll-padding-top:72px}
+ .nav{min-height:65px}
+ .nav-actions{gap:7px}
+ .bag{min-height:38px;padding:0 12px}
+ .hero-panel{border-radius:3px;min-height:390px}
+ .hero h2{font-size:clamp(42px,11vw,52px);line-height:1.04}
+ .hero p{max-width:330px;line-height:1.8}
+ .hero-cta{min-height:47px;margin-top:22px}
+ .section-head{margin-bottom:23px}
+ .section-head p{max-width:390px;line-height:1.8}
+ .categories{gap:12px}
+ .category-card{min-height:205px;border-radius:12px}
+ .category-label{left:14px;right:48px;bottom:15px}
+ .category-label small{font-size:7px;letter-spacing:1.2px;margin-bottom:5px}
+ .category-label strong{font-size:clamp(20px,5.5vw,25px)}
+ .category-arrow{right:11px;bottom:14px;width:31px;height:31px;font-size:13px}
+ .quiz-banner{padding:27px 23px;gap:17px}
+ .quiz-banner h2{font-size:34px}
+ .quiz-button{min-height:47px;padding:0 18px;font-size:8px}
+ .grid{gap:11px}
+ .photo{height:clamp(165px,49vw,220px)}
+ .details{padding:12px}
+ .details h3{font-size:15px;line-height:1.32;margin:8px 0}
+ .description{font-size:9px;line-height:1.65}
+ .price{font-size:12px;padding-top:10px}
+ .add{min-height:40px;font-size:8px}
+ .story{padding:24px 20px}
+ .story-copy h2{font-size:35px}
+ .benefit{padding:19px 4px}
+ .quiz-foot{gap:8px}
+ .quiz-back,.quiz-next{min-width:100px;padding:0 14px}
+}
+@media(max-width:390px){
+ .category-card{min-height:178px}
+ .category-label strong{font-size:19px}
+ .category-label small{font-size:6px}
+ .photo{height:158px}
+ .details{padding:10px}
+ .details h3{font-size:14px}
+ .add{letter-spacing:1px}
+}
+
 </style>
 </head>
 <body>
