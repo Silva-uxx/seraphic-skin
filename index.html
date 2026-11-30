@@ -305,7 +305,7 @@ footer{margin-top:10px}
 .product{cursor:pointer}.product:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.photo{position:relative}
 .view-hint{position:absolute;right:13px;bottom:13px;padding:9px 11px;background:#fffdfae8;color:var(--brown);font-size:8px;letter-spacing:1.25px;display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(5px);transition:opacity .25s,transform .25s;pointer-events:none}.view-hint b{font-size:14px;font-weight:400}.product:hover .view-hint,.product:focus-visible .view-hint{opacity:1;transform:none}
 .product-view{position:fixed;inset:0;z-index:45;background:#f8f2ea;display:none;overflow:auto}.product-view.open{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);animation:productReveal .35s var(--ease) both}
-@keyframes productReveal{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+@keyframes productReveal{from{opacity:0;transform:translateY(0);transform-origin:top center}to{opacity:1;transform:translateY(0);transform-origin:top center}}
 .product-view-visual{min-height:100vh;position:relative;background:radial-gradient(ellipse at 50% 46%,#fffdfa 0,#eee3d7 68%,#e1d0be 100%);display:grid;place-items:center;padding:clamp(45px,8vw,110px)}
 .product-view-visual:before,.product-view-visual:after{content:"";position:absolute;width:min(64%,620px);aspect-ratio:1;border:1px solid #a77c5438;border-radius:50%;pointer-events:none}.product-view-visual:after{width:min(76%,740px);border-color:#a77c5420}
 .product-view-visual img{position:relative;z-index:1;width:min(100%,620px);height:min(72vh,720px);object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 25px 28px #38251818)}
