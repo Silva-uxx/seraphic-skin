@@ -254,7 +254,7 @@ footer{margin-top:10px}
 .menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-6.5px) rotate(-45deg)}
 .menu-scrim{position:fixed;inset:0;background:#1d120dc2;backdrop-filter:blur(3px);z-index:40;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .menu-scrim.open{opacity:1;visibility:visible}
-.site-menu{position:fixed;z-index:41;top:0;right:0;width:min(390px,88vw);height:100dvh;background:linear-gradient(155deg,#fffaf4,#f0e2d3);padding:clamp(22px,3.8vw,32px);display:flex;flex-direction:column;transform:translateX(103%);visibility:hidden;transition:transform .42s cubic-bezier(.22,.75,.2,1),visibility .42s;box-shadow:-25px 0 70px #160c0920;overflow-y:auto}
+.site-menu{position:fixed;z-index:41;top:0;right:0;width:min(390px,88vw);height:100dvh;height:100svh;min-height:0;background:linear-gradient(155deg,#fffaf4,#f0e2d3);padding:clamp(22px,3.8vw,32px);display:flex;flex-direction:column;transform:translateX(103%);visibility:hidden;transition:transform .42s cubic-bezier(.22,.75,.2,1),visibility .42s;box-shadow:-25px 0 70px #160c0920;overflow-x:hidden;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch;scroll-behavior:smooth;touch-action:pan-y}
 .site-menu.open{transform:translateX(0);visibility:visible}
 .site-menu-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:19px;border-bottom:1px solid #dfcdbb}
 .site-menu-head h2{font:34px/1.1 var(--serif);font-weight:400;margin:7px 0 0;color:var(--brown)}
