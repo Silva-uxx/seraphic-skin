@@ -578,7 +578,7 @@ function closeMenu(){const menu=document.getElementById("siteMenu"),scrim=docume
 function menuHome(){closeMenu();navigateHome()}
 function menuPage(path){closeMenu();navigatePage(path)}
 let routeTransitionToken=0;
-function transitionRoute(path,addHistory=true){const site=document.getElementById("site");const token=++routeTransitionToken;if(document.getElementById("siteMenu")?.classList.contains("open"))closeMenu();site.classList.remove("route-fade-in");site.classList.add("route-fade-out");setTimeout(()=>{if(token!==routeTransitionToken)return;if(addHistory)history.pushState({},"",path);renderRoute(path);window.scrollTo({top:0,behavior:"instant"});site.classList.remove("route-fade-out");site.classList.add("route-fade-in");setTimeout(()=>{if(token===routeTransitionToken)site.classList.remove("route-fade-in")},460)},170)}
+function transitionRoute(path,addHistory=true){const site=document.getElementById("site");const token=++routeTransitionToken;if(document.getElementById("siteMenu")?.classList.contains("open"))closeMenu();site.classList.remove("route-fade-in");site.classList.add("route-fade-out");setTimeout(()=>{if(token!==routeTransitionToken)return;if(addHistory)history.pushState({},"",path);renderRoute(path);window.scrollTo(0,0);site.classList.remove("route-fade-out");site.classList.add("route-fade-in");setTimeout(()=>{if(token===routeTransitionToken)site.classList.remove("route-fade-in")},460)},170)}
 function navigatePage(path){transitionRoute(path)}
 function menuCategory(cat){closeMenu();navigateCategory(cat)}
 function menuQuiz(){closeMenu();setTimeout(openQuiz,220)}
@@ -610,7 +610,7 @@ else if(path==="/pages/discovery-edit"){html=discoveryEditMarkup()}
 else if(path==="/pages/customer-care"){html='<div class="route-crumb"><a href="/" data-home>Home</a> / Customer care</div><div class="micro">HELPFUL INFORMATION</div><h1 class="route-heading">Shopping with Seraphic.</h1><p class="route-intro">Our team confirms the details below with you before payment.</p><div class="policy-grid"><article class="policy-card"><div class="micro">01 · DELIVERY</div><h3>Delivery</h3><p>Delivery availability, estimated timelines and charges depend on your location and order. Our team will confirm the delivery fee and expected timeframe before payment.</p></article><article class="policy-card"><div class="micro">02 · PAYMENT</div><h3>Payment options</h3><p>Payment instructions are shared by our team when your order is confirmed. Verify the order total and payment details directly with Seraphic Skin before making a transfer.</p></article><article class="policy-card"><div class="micro">03 · RETURNS</div><h3>Returns & concerns</h3><p>If an item arrives damaged or incorrect, contact our team promptly with your order details and photos. We will review the issue and explain the available resolution before arranging a return.</p></article></div><p class="route-intro" style="margin-top:28px">Contact us on <a href="https://wa.me/2349031174705">WhatsApp</a> or <a href="mailto:skinseraphic011@gmail.com">email</a>.</p>'}
 else{html='<h1 class="route-heading">Page not found</h1>'}root.innerHTML=html;wireRouteLinks()}
 window.addEventListener("popstate",()=>transitionRoute(location.pathname,false));
-document.addEventListener("click",event=>{const link=event.target.closest("a[href]");if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank")return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.hash||url.pathname==="/")return;event.preventDefault();event.stopImmediatePropagation();transitionRoute(url.pathname+url.search,true)},true);
+document.addEventListener("click",event=>{const link=event.target.closest("a[href]");if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target==="_blank")return;const url=new URL(link.href,location.href);if(url.origin!==location.origin||url.hash)return;event.preventDefault();event.stopImmediatePropagation();transitionRoute(url.pathname+url.search,true)},true);
 
 let lastProductTrigger=null;
 function openProduct(id){const p=products.find(item=>item.id===id);if(!p)return;transitionRoute("/product/"+encodeURIComponent(p.id))}
@@ -658,13 +658,13 @@ const skinName={dry:"dry",oily:"oily",combination:"combination",normal:"balanced
 const goalName={dryness:"dryness and tightness",breakouts:"breakouts and clogged pores",marks:"dark marks and uneven tone",texture:"rough texture and dullness",redness:"redness and sensitivity",simple:"a simple everyday routine"}[goal];
 let outside=outsideRecommendations.filter(p=>p.areas.includes(area)&&p.fit.includes(skin));
 if(!outside.some(p=>p.id==="spf")&&(area==="face"||area==="both"))outside.push(outsideRecommendations.find(p=>p.id==="spf"));
-if(goal==="dryness"||goal==="redness"){outside=outside.filter(p=>["cleanser-dry","moisturiser","cicaplast","spf"].includes(p.id))}
+if(goal==="dryness"||goal==="redness"){outside=outside.filter(p=>["cleanser-dry","moisturiser","cicaplast","spf","purito-oat","skin1004-centella","haruharu-toner"].includes(p.id))}
 if(goal==="marks"||goal==="texture"){outside=outside.filter(p=>["cleanser-dry","moisturiser","spf","azelaic"].includes(p.id))}
 if(goal==="breakouts"){outside=outside.filter(p=>["cleanser-oily","moisturiser","spf"].includes(p.id))}
-if(goal==="simple"){outside=outside.filter(p=>["cleanser-dry","cleanser-oily","moisturiser","spf"].includes(p.id))}
+if(goal==="simple"){outside=outside.filter(p=>["cleanser-dry","cleanser-oily","moisturiser","spf","purito-oat","skin1004-centella","haruharu-toner"].includes(p.id))}
 if(reactive){outside=outside.filter(p=>!["cleanser-oily","azelaic"].includes(p.id))}
 if(area==="body"){outside=outside.filter(p=>["moisturiser","bodylotion"].includes(p.id))}
-if(area==="both"&&goal!=="marks"&&goal!=="texture"){outside=outside.filter(p=>["cleanser-dry","moisturiser","spf","bodylotion","cicaplast"].includes(p.id))}
+if(area==="both"&&goal!=="marks"&&goal!=="texture"){outside=outside.filter(p=>["cleanser-dry","moisturiser","spf","bodylotion","cicaplast","purito-oat","skin1004-centella","haruharu-toner"].includes(p.id))}
 if(a.priority==="budget")outside=outside.filter(p=>p.id!=="cicaplast");
 outside=outside.slice(0,4);
 let eligible=products.filter(p=>p.area&&(area==="both"||p.area==="both"||p.area===area)&&p.category==="Skincare");
