@@ -152,8 +152,7 @@ footer{margin-top:10px}
 .category-label{left:27px;bottom:26px}
 .category-label strong{font-size:clamp(28px,3.2vw,38px)}
 .category-arrow{right:24px;bottom:24px;width:46px;height:46px}
-.category-arrow:before{left:15px;top:22px}
-.category-arrow:after{right:14px;top:14px}
+
 .quiz-banner{border:1px solid #e0cfbc;border-radius:4px}
 .quiz-banner-copy{max-width:660px}
 .quiz-banner h2{letter-spacing:-1px}
@@ -172,8 +171,7 @@ footer{margin-top:10px}
  .category-card{min-height:205px}
  .category-label{left:16px;bottom:17px}
  .category-arrow{right:13px;bottom:14px;width:36px;height:36px}
- .category-arrow:before{left:11px;top:17px}
- .category-arrow:after{right:10px;top:10px}
+
  .quiz-banner:after{width:110px;height:110px;right:-15px;top:16%;transform:none}
  .quiz-banner:before{right:27px;top:calc(16% + 38px)}
  .quiz-button{gap:10px}
@@ -210,11 +208,11 @@ footer{margin-top:10px}
 .preview-track{height:2px;background:#9e79543b;overflow:hidden}
 .preview-track span{display:block;height:100%;width:100%;background:#795333;transform-origin:left;animation:preview-progress 5s linear forwards}
 .arrow-icon{width:29px;height:29px;flex:0 0 29px;border:1px solid currentColor;border-radius:50%;display:inline-grid;place-items:center;transition:transform .3s,background .3s}
-.arrow-icon:before,.arrow-icon:after{display:none!important}
+
 .arrow-icon svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
 .enter .arrow-icon,.hero-cta .arrow-icon,.quiz-button .arrow-icon{margin-left:12px}
 .category-arrow{display:grid;place-items:center}
-.category-arrow:before,.category-arrow:after{display:none!important}
+
 .category-arrow svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}
 .category-card:hover .category-arrow svg{transform:translate(2px,-2px)}
 @keyframes preview-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -695,7 +693,7 @@ if(a.spf==="never"||a.spf==="sometimes"||a.spf==="unsure")caution+=" If you spen
 document.getElementById("caution").textContent=caution;
 }
 document.getElementById("quizOverlay").addEventListener("click",e=>{if(e.target.id==="quizOverlay")closeQuiz()});
-function discoveryEditMarkup(){const ids=["purito-oat","skin1004-centella","haruharu-toner"];const picks=ids.map(id=>outsideRecommendations.find(p=>p.id===id)).filter(Boolean);return '<div class="route-crumb"><a href="/" data-home>Home</a> / The discovery edit</div><div class="discovery-hero"><div class="micro">THE SERAPHIC BEAUTY DESK · FIELD NOTES 01</div><h1 class="route-heading">The under-the-radar edit.</h1><p class="route-intro">A few thoughtful finds from independent corners of the beauty world. Not everything worth knowing needs to be on every shelf.</p><span class="discovery-disclosure">OUTSIDE THE ONLINE COLLECTION · AVAILABLE BY REQUEST</span></div><div class="discovery-grid">'+picks.map((p,i)=>'<article class="discovery-card"><div class="discovery-image"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\'/images/image-unavailable.svg\'"><span>0'+(i+1)+'</span></div><div class="discovery-copy"><small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.why+'</p><a class="rec-order" href="'+recommendationOrderUrl(p)+'" target="_blank" rel="noopener">Order via WhatsApp <span class="site-arrow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="rec-details" href="'+p.url+'" target="_blank" rel="noopener">Explore brand details <span class="site-arrow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></article>').join("")+'</div><p class="discovery-note">These products are not listed in our online stock. You can request them through WhatsApp; our team will check sourcing and confirm the price and delivery options before you commit. Availability is subject to confirmation. Check the current ingredient list and patch test before use.</p><a class="hero-cta discovery-back" href="/shop">Explore the Seraphic collection <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>'}
+function discoveryEditMarkup(){const ids=["purito-oat","skin1004-centella","haruharu-toner"];const picks=ids.map(id=>outsideRecommendations.find(p=>p.id===id)).filter(Boolean);return '<div class="route-crumb"><a href="/" data-home>Home</a> / The discovery edit</div><div class="discovery-hero"><div class="micro">THE SERAPHIC BEAUTY DESK · FIELD NOTES 01</div><h1 class="route-heading">The under-the-radar edit.</h1><p class="route-intro">A few thoughtful finds from independent corners of the beauty world. Not everything worth knowing needs to be on every shelf.</p><span class="discovery-disclosure">OUTSIDE THE ONLINE COLLECTION · SOURCING ENQUIRIES VIA WHATSAPP</span></div><div class="discovery-grid">'+picks.map((p,i)=>'<article class="discovery-card"><div class="discovery-image"><img src="'+p.image+'" alt="'+p.name+'" loading="lazy" onerror="this.onerror=null;this.src=\'/images/image-unavailable.svg\'"><span>0'+(i+1)+'</span></div><div class="discovery-copy"><small>'+p.kind+'</small><h2>'+p.name+'</h2><p>'+p.why+'</p><a class="rec-order" href="'+recommendationOrderUrl(p)+'" target="_blank" rel="noopener">Order via WhatsApp <span class="site-arrow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a><a class="rec-details" href="'+p.url+'" target="_blank" rel="noopener">Explore brand details <span class="site-arrow-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a></div></article>').join("")+'</div><p class="discovery-note">These products are not listed in our online stock. You can request them through WhatsApp; our team will check sourcing and confirm the price and delivery options before you commit. Availability is subject to confirmation. Check the current ingredient list and patch test before use.</p><a class="hero-cta discovery-back" href="/shop">Explore the Seraphic collection <span class="arrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>'}
 
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeQuiz();closeCart();closeProduct()}});
 renderProducts();updateCart();document.querySelectorAll("[data-request-product]").forEach(link=>{const product=outsideRecommendations.find(p=>p.id===link.dataset.requestProduct);if(product)link.href=recommendationOrderUrl(product)});
