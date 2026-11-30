@@ -625,7 +625,7 @@ if(area==="both"&&goal!=="marks"&&goal!=="texture"){outside=outside.filter(p=>["
 if(a.priority==="budget")outside=outside.filter(p=>p.id!=="cicaplast");
 outside=outside.slice(0,4);
 let eligible=products.filter(p=>p.area&&(area==="both"||p.area==="both"||p.area===area)&&p.category==="Skincare");
-let stock=eligible.map(p=>{let score=0;if(p.skin&&p.skin.includes(skin))score+=2;if(p.goals&&p.goals.includes(goal))score+=5;if(goal==="breakouts"&&p.id==="ordinary-glycolic")score+=1;if(a.priority==="budget"&&p.price<=15000)score+=2;if(reactive&&["ordinary-glycolic","anua"].includes(p.id))score-=8;return {...p,score}}).filter(p=>p.score>0).sort((x,y)=>y.score-x.score);
+const goalAliases={dryness:["dryness"],breakouts:[],marks:["spots","uneven","dull"],texture:["texture","dull"],redness:[],simple:["dryness","dull"]};let stock=eligible.map(p=>{let score=0;if(p.skin&&p.skin.includes(skin))score+=2;if(p.goals&&p.goals.some(g=>(goalAliases[goal]||[goal]).includes(g)))score+=5;if(a.priority==="budget"&&p.price<=15000)score+=2;if(reactive&&["ordinary-glycolic","anua"].includes(p.id))score-=8;return {...p,score}}).filter(p=>p.score>0).sort((x,y)=>y.score-x.score);
 if(reactive)stock=stock.filter(p=>!["ordinary-glycolic","anua"].includes(p.id));
 stock=stock.slice(0,3);
 document.getElementById("quizQuestions").style.display="none";document.getElementById("quizResult").style.display="block";document.getElementById("quizProgress").style.width="100%";
