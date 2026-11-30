@@ -510,6 +510,34 @@ footer{margin-top:10px}
 button,.hero-cta,.menu-links a,.store-chip,.discovery-card{ -webkit-tap-highlight-color:transparent}button:not(.x){transition:transform .2s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease}button:not(.x):active{transform:scale(.985)}
 @media(max-width:760px){.shelf-heading{align-items:flex-start;flex-direction:column}.shelf-heading-side{max-width:100%}.discovery-grid{grid-template-columns:1fr;gap:14px}.discovery-image{height:260px}.discovery-copy p{min-height:0}}
 @media(prefers-reduced-motion:reduce){.site,.site.route-fade-in,.quiz-step-enter,.discovery-card,.discovery-image img,.discovery-link span,button:not(.x){animation:none!important;transition:none!important;transform:none!important}}
+
+/* The navigation menu arrow is the single visual reference for every arrow site-wide. */
+.menu-arrow,.category-arrow,.arrow-icon,.site-arrow-glyph{
+  width:27px!important;height:27px!important;min-width:27px;flex:0 0 27px!important;
+  display:inline-grid;place-items:center;justify-self:end;
+  border:1px solid #cdb69e!important;border-radius:50%;
+  color:#a98562!important;background:transparent!important;
+  backdrop-filter:none!important;box-shadow:none!important;
+  vertical-align:middle;position:relative;
+  transition:transform .25s,background .25s,color .25s,border-color .25s;
+}
+.menu-arrow svg,.category-arrow svg,.arrow-icon svg,.site-arrow-glyph svg{
+  display:block;width:14px!important;height:14px!important;
+  fill:none;stroke:currentColor;stroke-width:1.5;
+  stroke-linecap:round;stroke-linejoin:round;
+}
+.menu-arrow:before,.menu-arrow:after,
+.category-arrow:before,.category-arrow:after,
+.arrow-icon:before,.arrow-icon:after,
+.site-arrow-glyph:before,.site-arrow-glyph:after{content:none!important;display:none!important}
+.menu-links a:hover .menu-arrow,.menu-links button:hover .menu-arrow,
+.category-card:hover .category-arrow,.enter:hover .arrow-icon,
+.hero-cta:hover .arrow-icon,.discovery-link:hover .site-arrow-glyph,
+.shelf-request:hover .site-arrow-glyph,.rec-order:hover .site-arrow-glyph{
+  transform:translate(2px,-2px);background:var(--brown)!important;
+  color:#fffaf4!important;border-color:var(--brown)!important;
+}
+
 </style>
 </head>
 <body>
