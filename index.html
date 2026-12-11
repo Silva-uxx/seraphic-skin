@@ -676,8 +676,11 @@ function choosePreviewDesign(){
  splash.style.setProperty("--preview-card-two",layout.two);
  splash.style.setProperty("--preview-card-three",layout.three);
  const available=products.filter(p=>p.image&&/^\/(?:public\/)?images\//.test(p.image));
+ let previousPicks=[];try{previousPicks=JSON.parse(sessionStorage.getItem("seraphic-preview-products")||"[]")}catch(e){}
  for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
  const picks=available.slice(0,3);
+ if(picks.length===3&&picks.every(p=>previousPicks.includes(p.id))){const alternate=available.find(p=>!previousPicks.includes(p.id));if(alternate)picks[2]=alternate}
+ try{sessionStorage.setItem("seraphic-preview-products",JSON.stringify(picks.map(p=>p.id)))}catch(e){}
  splash.querySelectorAll("[data-preview-slot]").forEach((img,i)=>{const product=picks[i];if(!product)return;img.src=product.image;img.alt=product.name;img.onerror=function(){this.onerror=null;this.src="/images/image-unavailable.svg"}});
  const caption=splash.querySelector(".preview-caption span");if(caption)caption.textContent=String(index+1).padStart(2,"0")+" / 100";
 }
