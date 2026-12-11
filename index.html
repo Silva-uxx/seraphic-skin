@@ -567,12 +567,30 @@ button,.hero-cta,.menu-links a,.store-chip,.discovery-card{ -webkit-tap-highligh
 @media(max-width:700px){
   #site.route-active{padding-top:65px}
 }
+
+/* Randomised five-second brand preview: 10 palettes x 10 compositions = 100 designs. */
+.splash{background:var(--preview-bg,linear-gradient(118deg,#f8eee2 0%,#ead5c0 54%,#d8bda3 100%))}
+.splash:before{border-color:var(--preview-orbit,#9d79562b)}
+.splash h1{color:var(--preview-ink,#382317)}
+.splash h1 em{color:var(--preview-accent,#9b704a)}
+.preview-art{rotate:var(--preview-art-rotate,0deg);scale:var(--preview-art-scale,1)}
+.preview-product{background:var(--preview-card,#fffaf4);border-radius:var(--preview-card-radius,2px)}
+.preview-product img{object-fit:contain;padding:5px;mix-blend-mode:multiply}
+.preview-product-one{transform:var(--preview-card-one,rotate(-9deg))}
+.preview-product-two{transform:var(--preview-card-two,rotate(8deg))}
+.preview-product-three{transform:var(--preview-card-three,rotate(7deg))}
+.preview-refresh{display:inline-flex;align-items:center;gap:10px;margin-top:16px;padding:10px 14px;border:1px solid var(--preview-accent,#9b704a);background:#fff9;color:var(--preview-ink,#382317);font:600 9px var(--sans);letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .2s}
+.preview-refresh:hover{background:#fff;transform:translateY(-2px)}
+.preview-refresh span{font-size:16px;line-height:10px}
+.preview-caption span{font-variant-numeric:tabular-nums}
+@media(max-width:700px){.preview-refresh{margin-top:12px;padding:9px 12px;font-size:8px}}
+
 </style>
 </head>
 <body>
 <section class="splash" id="splash" aria-label="Five-second Seraphic Skin brand preview">
- <div class="splash-copy"><div class="micro">SERAPHIC SKIN · THE EVERYDAY LUXURY EDIT</div><h1>Your next little<br><em>luxury</em> awaits.</h1><p>Discover considered skincare, beautiful fragrances and thoughtful finds selected to make the everyday feel exceptional.</p><div class="preview-promise"><span class="preview-dot"></span><span>Skincare that feels right</span><i></i><span>Scents worth remembering</span></div></div>
- <div class="preview-art"><div class="preview-glow"></div><div class="brand-seal" aria-label="Seraphic Skin — A little luxury, every day"><div class="seal-stars">✧</div><div class="seal-name">Seraphic<span>Skin</span></div><div class="seal-swoosh"></div><div class="seal-tag">A little luxury, every day.</div></div><div class="preview-product preview-product-one"><img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?auto=format&fit=crop&w=700&q=85" alt="Skincare campaign still life"></div><div class="preview-product preview-product-two"><img src="https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=85" alt="Perfume campaign still life"></div><div class="preview-product preview-product-three"><img src="https://images.unsplash.com/photo-1556229010-6c3f2c9ca5f8?auto=format&fit=crop&w=700&q=85" alt="Beauty campaign still life"></div><div class="preview-caption">THE SERAPHIC SELECTION <span>01 — 03</span></div></div>
+ <div class="splash-copy"><div class="micro">SERAPHIC SKIN · THE EVERYDAY LUXURY EDIT</div><h1>Your next little<br><em>luxury</em> awaits.</h1><p>Discover considered skincare, beautiful fragrances and thoughtful finds selected to make the everyday feel exceptional.</p><div class="preview-promise"><span class="preview-dot"></span><span>Skincare that feels right</span><i></i><span>Scents worth remembering</span></div><button class="preview-refresh" type="button" onclick="refreshBrandPreview()">Change preview <span aria-hidden="true">↻</span></button></div>
+ <div class="preview-art"><div class="preview-glow"></div><div class="brand-seal" aria-label="Seraphic Skin — A little luxury, every day"><div class="seal-stars">✧</div><div class="seal-name">Seraphic<span>Skin</span></div><div class="seal-swoosh"></div><div class="seal-tag">A little luxury, every day.</div></div><div class="preview-product preview-product-one"><img data-preview-slot="0" alt="Seraphic Skin product selection 1" loading="eager"></div><div class="preview-product preview-product-two"><img data-preview-slot="1" alt="Seraphic Skin product selection 2" loading="eager"></div><div class="preview-product preview-product-three"><img data-preview-slot="2" alt="Seraphic Skin product selection 3" loading="eager"></div><div class="preview-caption">THE SERAPHIC SELECTION <span>01 — 03</span></div></div>
  <div class="preview-timer" aria-live="off"><div class="preview-timer-top"><span>YOUR EXPERIENCE BEGINS IN</span><strong><span id="preview-count">05</span><small> SEC</small></strong></div><div class="preview-track"><span></span></div></div>
 </section>
 <div class="site" id="site"><div id="catalogRoute" aria-live="polite"></div>
@@ -614,7 +632,65 @@ const products=[
 const phone="2349031174705",email="skinseraphic011@gmail.com";let cart={},activeCategory="All";
 const money=n=>"₦"+n.toLocaleString("en-NG");
 function enterStore(){const splash=document.getElementById("splash");if(splash){splash.classList.add("is-leaving");setTimeout(()=>splash.remove(),900)}}
-(function runBrandPreview(){const splash=document.getElementById("splash"),counter=document.getElementById("preview-count");if(!splash)return;let seconds=5;const tick=()=>{seconds-=1;if(counter)counter.textContent=String(Math.max(seconds,0)).padStart(2,"0");if(seconds<=0){enterStore();return}setTimeout(tick,1000)};setTimeout(tick,1000)})();
+const previewPalettes=[
+ {bg:"linear-gradient(118deg,#f8eee2 0%,#ead5c0 54%,#d8bda3 100%)",ink:"#382317",accent:"#9b704a",card:"#fffaf4",orbit:"#9d79562b"},
+ {bg:"linear-gradient(118deg,#f4eee8 0%,#d9c9bd 54%,#b99f8d 100%)",ink:"#30241f",accent:"#89634d",card:"#fffaf7",orbit:"#77533b35"},
+ {bg:"linear-gradient(118deg,#f5f0e4 0%,#e1d6b9 54%,#c6b28c 100%)",ink:"#342c1b",accent:"#927442",card:"#fffdf5",orbit:"#8c744535"},
+ {bg:"linear-gradient(118deg,#f7e9e8 0%,#e8c9c7 54%,#c99d9b 100%)",ink:"#3b2428",accent:"#a3656b",card:"#fff8f7",orbit:"#a3656b35"},
+ {bg:"linear-gradient(118deg,#edf1ed 0%,#cad9cf 54%,#a8bcae 100%)",ink:"#23352c",accent:"#5f806c",card:"#fafffb",orbit:"#547b6535"},
+ {bg:"linear-gradient(118deg,#f2edf3 0%,#d8cadd 54%,#b9a5c2 100%)",ink:"#30243a",accent:"#81628f",card:"#fffaff",orbit:"#81628f35"},
+ {bg:"linear-gradient(118deg,#f5eee6 0%,#ddc8a9 54%,#bd9d72 100%)",ink:"#3b2b1c",accent:"#a17642",card:"#fffaf2",orbit:"#9d774535"},
+ {bg:"linear-gradient(118deg,#eaf0f1 0%,#c7d8dc 54%,#9fb9c1 100%)",ink:"#24343a",accent:"#5b8290",card:"#f8fdff",orbit:"#5b829035"},
+ {bg:"linear-gradient(118deg,#f4ece4 0%,#ddc6b9 54%,#b99583 100%)",ink:"#39271f",accent:"#986b55",card:"#fffaf7",orbit:"#986b5535"},
+ {bg:"linear-gradient(118deg,#f0eee6 0%,#d7d1bc 54%,#b2a889 100%)",ink:"#302d22",accent:"#80764d",card:"#fffef8",orbit:"#80764d35"}
+];
+const previewLayouts=[
+ {art:"1",rotate:"0deg",scale:"1",radius:"2px",one:"rotate(-9deg)",two:"rotate(8deg)",three:"rotate(7deg)",orbit:"62vw"},
+ {art:"2",rotate:"-5deg",scale:"1.02",radius:"28px",one:"rotate(-13deg) translateY(-5px)",two:"rotate(11deg) translateY(7px)",three:"rotate(3deg)",orbit:"68vw"},
+ {art:"3",rotate:"4deg",scale:"0.96",radius:"50%",one:"rotate(-5deg) translateX(5px)",two:"rotate(13deg)",three:"rotate(-8deg)",orbit:"58vw"},
+ {art:"4",rotate:"-2deg",scale:"1.06",radius:"0",one:"rotate(-16deg) scale(.96)",two:"rotate(14deg) scale(.96)",three:"rotate(0deg) scale(1.08)",orbit:"72vw"},
+ {art:"5",rotate:"7deg",scale:"0.98",radius:"12px",one:"rotate(-6deg) translateY(8px)",two:"rotate(6deg) translateY(-8px)",three:"rotate(12deg)",orbit:"64vw"},
+ {art:"6",rotate:"-7deg",scale:"1.04",radius:"35% 8% 35% 8%",one:"rotate(-11deg) translateX(-6px)",two:"rotate(4deg) translateY(5px)",three:"rotate(12deg) translateX(5px)",orbit:"75vw"},
+ {art:"7",rotate:"2deg",scale:"0.94",radius:"18px",one:"rotate(-3deg) scale(1.05)",two:"rotate(15deg) scale(.94)",three:"rotate(-10deg)",orbit:"60vw"},
+ {art:"8",rotate:"-4deg",scale:"1.08",radius:"8px",one:"rotate(-15deg) translateY(4px)",two:"rotate(5deg) translateY(-4px)",three:"rotate(15deg)",orbit:"70vw"},
+ {art:"9",rotate:"5deg",scale:"1",radius:"50% 50% 8px 8px",one:"rotate(-7deg) translateX(3px)",two:"rotate(10deg) translateX(-3px)",three:"rotate(2deg)",orbit:"66vw"},
+ {art:"10",rotate:"-1deg",scale:"0.97",radius:"4px 22px 4px 22px",one:"rotate(-12deg) translateY(-3px)",two:"rotate(12deg) translateY(3px)",three:"rotate(-5deg)",orbit:"56vw"}
+];
+let previewTimerToken=0;
+function choosePreviewDesign(){
+ const splash=document.getElementById("splash");if(!splash)return;
+ let previous=-1;try{previous=Number(sessionStorage.getItem("seraphic-preview-design"))}catch(e){}
+ let index=Math.floor(Math.random()*100);if(index===previous)index=(index+1)%100;
+ try{sessionStorage.setItem("seraphic-preview-design",String(index))}catch(e){}
+ const palette=previewPalettes[index%10],layout=previewLayouts[Math.floor(index/10)];
+ splash.dataset.previewDesign=String(index+1).padStart(3,"0");
+ splash.style.setProperty("--preview-bg",palette.bg);
+ splash.style.setProperty("--preview-ink",palette.ink);
+ splash.style.setProperty("--preview-accent",palette.accent);
+ splash.style.setProperty("--preview-card",palette.card);
+ splash.style.setProperty("--preview-orbit",palette.orbit);
+ splash.style.setProperty("--preview-art-rotate",layout.rotate);
+ splash.style.setProperty("--preview-art-scale",layout.scale);
+ splash.style.setProperty("--preview-card-radius",layout.radius);
+ splash.style.setProperty("--preview-card-one",layout.one);
+ splash.style.setProperty("--preview-card-two",layout.two);
+ splash.style.setProperty("--preview-card-three",layout.three);
+ const available=products.filter(p=>p.image&&(/^\/(?:public\/)?images\//.test(p.image)||/^https:\/\//.test(p.image)));
+ for(let i=available.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[available[i],available[j]]=[available[j],available[i]]}
+ const picks=available.slice(0,3);
+ splash.querySelectorAll("[data-preview-slot]").forEach((img,i)=>{const product=picks[i];if(!product)return;img.src=product.image;img.alt=product.name;img.onerror=function(){this.onerror=null;this.src="/images/image-unavailable.svg"}});
+ const caption=splash.querySelector(".preview-caption span");if(caption)caption.textContent=String(index+1).padStart(2,"0")+" / 100";
+}
+function refreshBrandPreview(){
+ const splash=document.getElementById("splash");if(!splash)return;
+ choosePreviewDesign();
+ const counter=document.getElementById("preview-count"),track=splash.querySelector(".preview-track span");
+ if(track){track.style.animation="none";void track.offsetWidth;track.style.animation="preview-progress 5s linear forwards"}
+ const token=++previewTimerToken;let seconds=5;if(counter)counter.textContent="05";
+ const tick=()=>{if(token!==previewTimerToken||!document.getElementById("splash"))return;seconds-=1;if(counter)counter.textContent=String(Math.max(seconds,0)).padStart(2,"0");if(seconds<=0){enterStore();return}setTimeout(tick,1000)};
+ setTimeout(tick,1000);
+}
+refreshBrandPreview();
 
 function toggleMenu(){const menu=document.getElementById("siteMenu"),scrim=document.getElementById("menuScrim"),btn=document.getElementById("menuToggle"),open=!menu.classList.contains("open");menu.classList.toggle("open",open);scrim.classList.toggle("open",open);menu.setAttribute("aria-hidden",String(!open));btn.setAttribute("aria-expanded",String(open));btn.setAttribute("aria-label",open?"Close navigation menu":"Open navigation menu");document.body.style.overflow=open?"hidden":""}
 function closeMenu(){const menu=document.getElementById("siteMenu"),scrim=document.getElementById("menuScrim"),btn=document.getElementById("menuToggle");if(!menu)return;menu.classList.remove("open");scrim.classList.remove("open");menu.setAttribute("aria-hidden","true");if(btn){btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-label","Open navigation menu")}if(!document.getElementById("drawer").classList.contains("open")&&!document.getElementById("quizOverlay").classList.contains("open"))document.body.style.overflow=""}
